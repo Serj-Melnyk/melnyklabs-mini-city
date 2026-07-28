@@ -1155,3 +1155,12 @@ walking space.
   GLB and replaced the stale README image with a render of the current model.
   The documented car now matches the runtime asset and no longer shows the
   removed hood ornament.
+
+### Custom production domain — 2026-07-28
+
+- Changed the GitHub Pages production build from the repository subpath to the
+  domain root and updated canonical/Open Graph metadata to
+  `https://melnyklabs.com/`.
+- GitHub Pages remains the deployment backend; the custom domain becomes the
+  visitor-facing address once its Cloudflare apex and `www` DNS records point
+  to GitHub Pages and the TLS certificate is issued.
