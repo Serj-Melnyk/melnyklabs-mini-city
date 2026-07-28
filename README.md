@@ -34,7 +34,8 @@ npm run build -- --base=/melnyklabs-mini-city/
 - Scroll or swipe to follow the guided city route.
 - Move the pointer for a small constrained look adjustment.
 - Click a building, the car, the guide, or any HTML navigation control.
-- Hold Shift while scrolling to change the camera distance.
+- Scroll over the 3D city to smoothly change the camera distance. Scroll
+  outside the canvas to continue the guided route.
 - Add `?quality=light` or `?quality=full` to override automatic quality.
 - Add `?mode=html` to use the complete non-WebGL experience.
 
@@ -44,6 +45,7 @@ City GLBs are reproducibly generated with Blender 3.6 LTS:
 
 ```bash
 npm run assets:generate
+npm run assets:render-car-preview
 ```
 
 The authored models use Draco compression and local decoder files. Repeated

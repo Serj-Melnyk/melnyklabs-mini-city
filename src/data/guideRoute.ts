@@ -33,24 +33,28 @@ export const guideStops: Record<LocationId, GuideStop> = {
     pointTarget: [0, 0.35, 0],
   },
   about: {
-    position: [-0.62, 0, 1.78],
-    pointTarget: [0, 1.1, -7],
+    // All guide stops share the clear right-hand front-plaza corridor. The
+    // owner placed a bench at the old left-hand point in Blender.
+    position: [0.62, 0, 1.78],
+    pointTarget: [0, 1.1, -7.2],
   },
   projects: {
     position: [0.62, 0, 1.78],
-    pointTarget: [6.3, 1, -3.3],
+    pointTarget: [6.5, 1, -5.2],
   },
   services: {
     position: [0.72, 0, 2.08],
-    pointTarget: [6.2, 0.9, 4],
+    pointTarget: [7.6, 0.9, 2.6],
   },
   lab: {
-    position: [-0.72, 0, 2.08],
-    pointTarget: [-6.2, 0.8, 4],
+    // The user moved the rear-left plaza bench into the former Lab guide
+    // point in Blender. Keep the character on the clear front-plaza lane.
+    position: [0.62, 0, 1.78],
+    pointTarget: [-3.6, 0.8, 5.8],
   },
   contact: {
-    position: [0, 0, 2.12],
-    pointTarget: [4.2, 1, 6.65],
+    position: [0.35, 0, 2.12],
+    pointTarget: [0.8, 1, 7.2],
   },
 }
 

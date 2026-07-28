@@ -1,3 +1,5 @@
+import type { Locale } from '../i18n/types'
+
 export type LocationId =
   | 'plaza'
   | 'about'
@@ -18,6 +20,7 @@ export type CityLocation = {
   size: [number, number, number]
   rotationY: number
   modelScale?: number
+  modelScaleY?: number
   cameraPosition: [number, number, number]
   cameraTarget: [number, number, number]
   carStop: [number, number, number]
@@ -27,6 +30,29 @@ export type CityLocation = {
     position: [number, number, number]
     compactPosition?: [number, number, number]
     accent?: string
+  }
+}
+
+type LocalizedLocationCopy = Pick<
+  CityLocation,
+  'navLabel' | 'title' | 'shortTitle' | 'description' | 'action'
+> & {
+  callout?: Pick<NonNullable<CityLocation['callout']>, 'title' | 'description'>
+}
+
+const carStopRadius = 4.7
+
+function referencePlacement(x: number, y: number, z: number) {
+  const roadAngle = Math.atan2(x, z)
+
+  return {
+    position: [x, y, z] as [number, number, number],
+    rotationY: Math.atan2(-x, -z),
+    carStop: [
+      Math.sin(roadAngle) * carStopRadius,
+      0.38,
+      Math.cos(roadAngle) * carStopRadius,
+    ] as [number, number, number],
   }
 }
 
@@ -42,9 +68,14 @@ export const locations: CityLocation[] = [
     position: [0, 0.35, 0],
     size: [2.3, 2.6, 2.3],
     rotationY: 0,
-    cameraPosition: [8.5, 14.6, 22],
-    cameraTarget: [0, -1.1, 0],
-    carStop: [0, 0.38, 4.7],
+    // The overview needs enough distance to frame the complete six-building
+    // tabletop at 1440×900, while retaining the shallow isometric perspective
+    // of the approved scene reference.
+    cameraPosition: [0, 14.2, 21.5],
+    cameraTarget: [0, 0.1, 0],
+    // The reference opens with the car on the front-left arc, rather than in
+    // the exact centre of the foreground edge.
+    carStop: [-2.15, 0.38, 4.18],
   },
   {
     id: 'about',
@@ -54,16 +85,17 @@ export const locations: CityLocation[] = [
     description: 'Frontend development, React, AI and interactive product work.',
     action: 'About me',
     color: '#6ed8c5',
-    position: [-2.8, 1.8, -7],
-    size: [3.2, 3.6, 2.4],
-    rotationY: 0.37,
-    cameraPosition: [7.2, 6.6, 3.4],
-    cameraTarget: [-2.8, 1.35, -7],
-    carStop: [-1.75, 0.38, -4.36],
+    // Reference: the Studio is the visual anchor of the back row, directly
+    // behind the monument. Keep this coordinate independent from the camera.
+    ...referencePlacement(0, 1.8, -7.5),
+    size: [4.3, 3.8, 2.9],
+    modelScale: 1.18,
+    cameraPosition: [6.5, 6.1, 2.8],
+    cameraTarget: [0, 1.35, -7.5],
     callout: {
       title: 'Developer Studio',
       description: 'Build. Code. Innovate.',
-      position: [0, 2.2, 0],
+      position: [0, 3.3, 0],
     },
   },
   {
@@ -74,16 +106,18 @@ export const locations: CityLocation[] = [
     description: 'Selected apps, Telegram games and experiments built to be used.',
     action: 'View projects',
     color: '#e4ad52',
-    position: [5.6, 1.15, -4.2],
-    size: [2.8, 2.3, 2.4],
-    rotationY: 0.11,
-    cameraPosition: [12.7, 7, 2.6],
-    cameraTarget: [5.6, 1, -4.2],
-    carStop: [3.76, 0.38, -2.82],
+    ...referencePlacement(7.0, 1.34313, -5.55),
+    // The reference presents the storefront toward the overview camera rather
+    // than directly along the radial car approach.
+    rotationY: -0.48,
+    size: [3.2, 2.3, 3.7],
+    modelScale: 1.16,
+    cameraPosition: [14, 7.2, 1.25],
+    cameraTarget: [7, 1.19, -5.55],
     callout: {
       title: 'Project District 3',
-      description: 'Plan. Design. Deliver.',
-      position: [0.15, 2.55, 0],
+      description: 'Dream. Plan. Create.',
+      position: [0.15, 3.1, 0],
       compactPosition: [-1.25, 2.55, 0],
     },
   },
@@ -95,16 +129,17 @@ export const locations: CityLocation[] = [
     description: 'Landing pages, React interfaces, UI prototypes and AI integrations.',
     action: 'See services',
     color: '#8f91ad',
-    position: [8, 1, 1.2],
-    size: [3, 2, 2.4],
-    rotationY: 0.03,
-    cameraPosition: [13.5, 7.1, 9.8],
-    cameraTarget: [8, 0.8, 1.2],
-    carStop: [4.65, 0.38, 0.7],
+    ...referencePlacement(7.2489, 0.9, 2.68807),
+    // Garage door and sign remain legible from the fixed isometric overview.
+    rotationY: -0.73055,
+    size: [3, 1.9, 2.4],
+    modelScale: 0.9,
+    cameraPosition: [12.5, 6.8, 9.9],
+    cameraTarget: [7.2489, 0.75, 2.68807],
     callout: {
       title: 'Service Garage',
       description: 'Support. Maintain. Improve.',
-      position: [0.2, 2.25, 0],
+      position: [0.2, 2.55, 0],
       compactPosition: [-1.4, 2.25, 0],
     },
   },
@@ -116,12 +151,14 @@ export const locations: CityLocation[] = [
     description: 'A home for AI tools, micro-SaaS ideas and unfinished concepts.',
     action: 'Enter the lab',
     color: '#70bcb5',
-    position: [-3.8, 0.85, 6.3],
+    // Ref.png places Innovation Lab in the lower-left sector. It replaces the
+    // former Project District 2 asset instead of adding a seventh building.
+    ...referencePlacement(-7.09369, 1, 4.01707),
+    rotationY: 1.03138,
     size: [3.4, 1.7, 2.4],
-    rotationY: 0.65,
-    cameraPosition: [-11.2, 7.6, 13],
-    cameraTarget: [-3.8, 0.7, 6.3],
-    carStop: [-2.43, 0.38, 4.02],
+    modelScale: 0.95,
+    cameraPosition: [-9.9, 7.6, 13.4],
+    cameraTarget: [-7.09369, 0.7, 4.01707],
     callout: {
       title: 'Innovation Lab',
       description: 'Experiment. Learn. Ship.',
@@ -137,17 +174,17 @@ export const locations: CityLocation[] = [
     description: 'The final stop for project ideas, collaborations and hello messages.',
     action: 'Start a conversation',
     color: '#f2866e',
-    position: [4.2, 1.1, 6.65],
-    size: [2.8, 2.2, 2.4],
-    rotationY: 0.14,
-    modelScale: 0.8,
-    cameraPosition: [9.7, 7.1, 14],
-    cameraTarget: [4.2, 0.8, 6.65],
-    carStop: [2.51, 0.38, 3.97],
+    ...referencePlacement(1.89323, 0.97, 7.55371),
+    // Contact's awning and station sign face the visitor in the reference.
+    rotationY: -0.78825,
+    size: [2.85, 1.8, 2.35],
+    modelScale: 0.76,
+    cameraPosition: [6.4, 6.8, 15.1],
+    cameraTarget: [1.89323, 0.95, 7.55371],
     callout: {
       title: 'Contact Station',
       description: "Let's connect.",
-      position: [0, 2.4, 0],
+      position: [0, 2.2, 0],
       accent: '#8f91d8',
     },
   },
@@ -162,35 +199,144 @@ export const supplementalBuildings: CityLocation[] = [
     ...projectsLocation,
     title: 'Project District 1',
     shortTitle: 'Project 1',
-    position: [-7, 1.4, -4.1],
+    ...referencePlacement(-6.7, 1.4, -5.55),
     size: [3, 2.8, 2.4],
-    rotationY: 0.52,
+    modelScale: 1.04,
     callout: {
       title: 'Project District 1',
       description: 'Ideas take shape.',
-      position: [-0.15, 2.65, 0],
+      position: [-0.15, 3.2, 0],
       accent: '#f28a43',
-    },
-  },
-  {
-    ...projectsLocation,
-    title: 'Project District 2',
-    shortTitle: 'Project 2',
-    position: [-8, 1, 0.5],
-    size: [2.8, 2, 2.4],
-    rotationY: 0.64,
-    callout: {
-      title: 'Project District 2',
-      description: 'Explore. Prototype. Test.',
-      position: [-0.2, 2.25, 0],
-      compactPosition: [1.6, 2.25, 0],
-      accent: '#6ed8c5',
     },
   },
 ]
 
+const locationCopy: Record<Locale, Record<LocationId, LocalizedLocationCopy>> = {
+  en: Object.fromEntries(locations.map((location) => [
+    location.id,
+    {
+      navLabel: location.navLabel,
+      title: location.title,
+      shortTitle: location.shortTitle,
+      description: location.description,
+      action: location.action,
+      callout: location.callout && {
+        title: location.callout.title,
+        description: location.callout.description,
+      },
+    },
+  ])) as Record<LocationId, LocalizedLocationCopy>,
+  uk: {
+    plaza: {
+      navLabel: 'Головна',
+      title: 'Центральна площа',
+      shortTitle: 'Площа',
+      description: 'Відправна точка для міста вибраних робіт та ідей.',
+      action: 'Дослідити місто',
+    },
+    about: {
+      navLabel: 'Про мене',
+      title: 'Студія розробки',
+      shortTitle: 'Студія',
+      description: 'Фронтенд-розробка, React, AI та інтерактивні цифрові продукти.',
+      action: 'Про мене',
+      callout: { title: 'Студія розробки', description: 'Створюю. Пишу код. Втілюю.' },
+    },
+    projects: {
+      navLabel: 'Проєкти',
+      title: 'Район проєктів',
+      shortTitle: 'Проєкти',
+      description: 'Вибрані застосунки, Telegram-ігри та експерименти для реального використання.',
+      action: 'Переглянути проєкти',
+      callout: { title: 'Район проєктів 3', description: 'Мрій. Плануй. Створюй.' },
+    },
+    services: {
+      navLabel: 'Послуги',
+      title: 'Сервісний гараж',
+      shortTitle: 'Послуги',
+      description: 'Лендінги, React-інтерфейси, UI-прототипи та AI-інтеграції.',
+      action: 'Переглянути послуги',
+      callout: { title: 'Сервісний гараж', description: 'Підтримка. Розвиток. Вдосконалення.' },
+    },
+    lab: {
+      navLabel: 'Лабораторія',
+      title: 'Лабораторія інновацій',
+      shortTitle: 'Лабораторія',
+      description: 'Простір для AI-інструментів, micro-SaaS ідей та незавершених концепцій.',
+      action: 'Увійти до лабораторії',
+      callout: { title: 'Лабораторія інновацій', description: 'Експериментуй. Вчися. Запускай.' },
+    },
+    contact: {
+      navLabel: 'Контакти',
+      title: 'Контактна станція',
+      shortTitle: 'Контакти',
+      description: 'Фінальна зупинка для ідей проєктів, співпраці та знайомства.',
+      action: 'Почати розмову',
+      callout: { title: 'Контактна станція', description: 'Будьмо на зв’язку.' },
+    },
+  },
+}
+
+function localizeLocation(location: CityLocation, locale: Locale): CityLocation {
+  const copy = locationCopy[locale][location.id]
+
+  return {
+    ...location,
+    ...copy,
+    callout: location.callout && {
+      ...location.callout,
+      ...copy.callout,
+    },
+  }
+}
+
+export function getLocalizedLocations(locale: Locale) {
+  return locations.map((location) => localizeLocation(location, locale))
+}
+
+export function getLocalizedVisibleLocations(locale: Locale) {
+  return getLocalizedLocations(locale).filter(({ id }) => id !== 'plaza')
+}
+
+export function getLocalizedSupplementalBuildings(locale: Locale) {
+  return supplementalBuildings.map((location) => {
+    const originalCopy = locationCopy[locale].projects
+    const annexCopy = locale === 'uk'
+      ? {
+          ...originalCopy,
+          title: 'Район проєктів 1',
+          shortTitle: 'Проєкт 1',
+          callout: { title: 'Район проєктів 1', description: 'Тут народжуються ідеї.' },
+        }
+      : {
+          ...originalCopy,
+          title: location.title,
+          shortTitle: location.shortTitle,
+          callout: location.callout && {
+            title: location.callout.title,
+            description: location.callout.description,
+          },
+        }
+
+    return {
+      ...location,
+      ...annexCopy,
+      callout: location.callout && {
+        ...location.callout,
+        ...annexCopy.callout,
+      },
+    }
+  })
+}
+
+// Ref.png has six physical buildings: Developer Studio, Project Districts 1
+// and 3, Innovation Lab, Service Garage, and Contact Station.
 export const buildingLocations = [...visibleLocations, ...supplementalBuildings]
 
 export function getLocation(id: LocationId) {
   return locations.find((location) => location.id === id) ?? locations[0]
+}
+
+export function getLocalizedLocation(id: LocationId, locale: Locale) {
+  return localizeLocation(getLocation(id), locale)
 }

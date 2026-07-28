@@ -1,4 +1,5 @@
 import type { LocationId } from './locations'
+import type { Locale } from '../i18n/types'
 
 export type PanelLocationId = Exclude<LocationId, 'plaza'>
 
@@ -24,7 +25,7 @@ export const panelContent: Record<PanelLocationId, PanelContent> = {
   about: {
     eyebrow: 'About MelnykLabs',
     introduction:
-      'I build thoughtful digital products at the intersection of frontend engineering, product design and playful experimentation.',
+      'We build thoughtful digital products at the intersection of frontend engineering, product design and playful experimentation.',
     items: [
       {
         title: 'Product-minded frontend',
@@ -140,9 +141,148 @@ export const panelContent: Record<PanelLocationId, PanelContent> = {
     ],
     links: [
       {
+        label: 'Email melnyklabs@gmail.com',
+        href: 'mailto:melnyklabs@gmail.com',
+      },
+      {
         label: 'Open GitHub profile',
         href: 'https://github.com/Serj-Melnyk',
       },
     ],
   },
+}
+
+const panelContentUk: Record<PanelLocationId, PanelContent> = {
+  about: {
+    eyebrow: 'Про MelnykLabs',
+    introduction:
+      'Ми створюємо продумані цифрові продукти на перетині фронтенд-розробки, продуктового дизайну та ігрових експериментів.',
+    items: [
+      {
+        title: 'Фронтенд із продуктовим мисленням',
+        description:
+          'React, TypeScript, JavaScript, семантичний HTML і надійний CSS — навколо зрозумілого шляху користувача.',
+      },
+      {
+        title: 'Від інтерфейсу до системи',
+        description:
+          'Повторно використовувана архітектура компонентів, практичні бекенд-зв’язки та процеси, зручні для розвитку продукту.',
+      },
+      {
+        title: 'Цікавість за замовчуванням',
+        description:
+          'AI-інструменти, мобільні продукти й інтерактивні вебдосвіди — простір, де оживає лабораторна сторона студії.',
+      },
+    ],
+    nextLocation: 'projects',
+    nextLabel: 'Переглянути вибрані проєкти',
+  },
+  projects: {
+    eyebrow: 'Вибрані роботи',
+    introduction:
+      'Невелика колекція корисних продуктів та ігрових ідей. Кожен проєкт починається з простої взаємодії, яку варто втілити.',
+    items: [
+      {
+        title: 'Застосунок для релаксації',
+        description:
+          'Спокійний mobile-first досвід для коротких перезавантажень із фокусом на ясність, ритм і просту звичку.',
+        meta: 'Мобільний продукт · Добробут',
+      },
+      {
+        title: 'Caption Battle',
+        description:
+          'Telegram-гра, де учасники перетворюють спільні зображення на швидкі раунди змагання за найкращий підпис.',
+        meta: 'Telegram-гра · Соціальна взаємодія',
+      },
+      {
+        title: 'Гра в хованки',
+        description:
+          'Інтерактивна Telegram-концепція, що поєднує чат, підказки та рішення про локації в ігрову групову подорож.',
+        meta: 'Ігрова концепція · Дизайн взаємодії',
+      },
+    ],
+    nextLocation: 'services',
+    nextLabel: 'Дослідити послуги',
+  },
+  services: {
+    eyebrow: 'Формати співпраці',
+    introduction:
+      'Сфокусована продуктова робота для засновників і команд, яким потрібні зрозумілий інтерфейс, сильний прототип або незвичний цифровий досвід.',
+    items: [
+      {
+        title: 'Лендінги',
+        description: 'Виразні адаптивні сторінки, які швидко й зрозуміло доносять одну ідею.',
+      },
+      {
+        title: 'React-інтерфейси',
+        description: 'Готова до продакшену фронтенд-архітектура для вебзастосунків, інструментів і внутрішніх продуктів.',
+      },
+      {
+        title: 'UI-прототипування',
+        description: 'Клікабельні концепції, які допомагають ухвалювати продуктові рішення до початку складної розробки.',
+      },
+      {
+        title: 'AI-інтеграції',
+        description: 'Корисні AI-процеси, спроєктовані навколо реальної задачі, а не чатбота заради новизни.',
+      },
+      {
+        title: 'Інтерактивний веб',
+        description: 'WebGL та ігрові досвіди з історією й доступною HTML-основою.',
+      },
+    ],
+    nextLocation: 'lab',
+    nextLabel: 'Відвідати лабораторію',
+  },
+  lab: {
+    eyebrow: 'Експерименти в роботі',
+    introduction:
+      'Лабораторія — це місце, де незавершені ідеї можуть залишатися сирими достатньо довго, щоб стати цікавими.',
+    items: [
+      {
+        title: 'Невеликі ставки на софт',
+        description: 'Micro-SaaS-концепції, мобільні утиліти та компактні продукти з однією сильною метою.',
+      },
+      {
+        title: 'Ігрові платформи',
+        description: 'Telegram-ігри, соціальні механіки та легкі мультиплеєрні експерименти.',
+      },
+      {
+        title: 'Креативні технології',
+        description: 'AI-інструменти, експерименти з музикою та YouTube, а також нові способи поєднувати код з історіями.',
+      },
+    ],
+    nextLocation: 'contact',
+    nextLabel: 'Перейти до контактів',
+  },
+  contact: {
+    eyebrow: 'Контактна станція',
+    introduction:
+      'Маєте ідею продукту, складний інтерфейс або експеримент, якому потрібен прототип? Почнімо з короткого привітання й опису задачі.',
+    items: [
+      {
+        title: 'Корисне перше повідомлення',
+        description:
+          'Поділіться метою, поточним етапом і найважливішим обмеженням. Ідеальний бриф не потрібен.',
+      },
+      {
+        title: 'Добре підходить',
+        description:
+          'Вебпродукти, інтерактивні прототипи, Telegram-досвіди та практичні AI-інтеграції.',
+      },
+    ],
+    links: [
+      {
+        label: 'Написати на melnyklabs@gmail.com',
+        href: 'mailto:melnyklabs@gmail.com',
+      },
+      {
+        label: 'Відкрити профіль GitHub',
+        href: 'https://github.com/Serj-Melnyk',
+      },
+    ],
+  },
+}
+
+export function getPanelContent(locale: Locale, id: PanelLocationId) {
+  return locale === 'uk' ? panelContentUk[id] : panelContent[id]
 }

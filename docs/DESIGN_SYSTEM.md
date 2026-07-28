@@ -2,22 +2,20 @@
 
 ## Visual reference
 
-The source of truth for the first viewport is
-[`melnyklabs-mini-city-concept.png`](design/melnyklabs-mini-city-concept.png),
-generated as a desktop 16:10 concept before implementation.
-
-The detailed production reference is
-[`melnyklabs-mini-city-reference.png`](design/melnyklabs-mini-city-reference.png).
-Use it for the final city composition and asset-detail pass while preserving
-the accessible HTML interaction model established by the product concept.
-
-The building interaction-state reference is
+The approved city-composition and interaction-state reference is
 [`melnyklabs-hover-labels-reference.png`](design/melnyklabs-hover-labels-reference.png).
-On pointer hover, each building shows a dark two-line HTML callout with its
-own accent border and a short connector line. The label remains crisp, does
-not intercept pointer input, and identifies only the hovered building. Its
-screen size is fixed rather than changing with camera distance, and it is
-hidden while the matching information panel is open.
+Use its six-building map, road/plaza placement, camera framing, streetscape,
+and callouts for the interactive scene. On pointer hover, each building shows
+a dark two-line HTML callout with its own accent border and a short connector
+line. The label remains crisp, does not intercept pointer input, and
+identifies only the hovered building. Its screen size is fixed rather than
+changing with camera distance, and it is hidden while the matching information
+panel is open.
+
+[`melnyklabs-mini-city-reference.png`](design/melnyklabs-mini-city-reference.png)
+and the earlier 16:10 concept are secondary references for the surrounding
+landing shell only: header, hero copy, CTA, typography and palette. They must
+not change the physical six-building inventory or its reference composition.
 
 ## Design principles
 

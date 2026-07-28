@@ -32,7 +32,7 @@ describe('navigation car state', () => {
     expect(useCityStore.getState().viewDistance).toBe(0.72)
   })
 
-  it('travels before revealing the destination panel', () => {
+  it('reveals destination content only after the car arrives', () => {
     const store = useCityStore.getState()
     store.setActiveLocation('projects')
 

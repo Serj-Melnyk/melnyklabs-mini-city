@@ -5,14 +5,32 @@ export type ContactPayload = {
   message: string
 }
 
-export function formatContactMessage(payload: ContactPayload) {
+export function formatContactMessage(payload: ContactPayload, locale: Locale = 'en') {
+  const labels = locale === 'uk'
+    ? {
+        heading: 'Запит щодо проєкту MelnykLabs',
+        name: 'Ім’я',
+        email: 'Email',
+        projectType: 'Тип проєкту',
+        message: 'Повідомлення',
+      }
+    : {
+        heading: 'MelnykLabs project inquiry',
+        name: 'Name',
+        email: 'Email',
+        projectType: 'Project type',
+        message: 'Message',
+      }
+
   return [
-    'MelnykLabs project inquiry',
+    labels.heading,
     '',
-    `Name: ${payload.name}`,
-    `Email: ${payload.email}`,
-    `Project type: ${payload.projectType}`,
+    `${labels.name}: ${payload.name}`,
+    `${labels.email}: ${payload.email}`,
+    `${labels.projectType}: ${payload.projectType}`,
     '',
+    `${labels.message}:`,
     payload.message,
   ].join('\n')
 }
+import type { Locale } from '../i18n/types'

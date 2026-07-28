@@ -1,13 +1,17 @@
+import { uiCopy, useLocale } from '../i18n/locale'
+
 export function HelpHint({ interactive3d }: { interactive3d: boolean }) {
+  const { locale } = useLocale()
+  const copy = uiCopy[locale]
+
   if (!interactive3d) {
-    return <p className="help-hint"><span>Use navigation to explore</span></p>
+    return <p className="help-hint"><span>{copy.useNavigation}</span></p>
   }
 
   return (
     <p className="help-hint">
-      <span>Scroll to explore</span>
-      <span>Click buildings to interact</span>
-      <span className="zoom-hint">Shift + scroll to zoom</span>
+      <span>{copy.scrollToZoom}</span>
+      <span>{copy.clickBuildings}</span>
     </p>
   )
 }

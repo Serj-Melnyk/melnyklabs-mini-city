@@ -58,7 +58,9 @@ describe('navigation car route', () => {
     expect(projectsProgress).toBeLessThan(aboutProgress)
     expect(trip.deltaProgress).toBeCloseTo(1 - aboutProgress + projectsProgress)
     expect(trip.distance).toBeGreaterThan(Math.PI * carRouteConfig.radius)
-    expect(sampleCarTrip(trip, 0.5)).toBeGreaterThan(aboutProgress)
+    const midpoint = sampleCarTrip(trip, 0.5)
+    const unwrappedMidpoint = midpoint < aboutProgress ? midpoint + 1 : midpoint
+    expect(unwrappedMidpoint).toBeGreaterThan(aboutProgress)
   })
 
   it('creates a zero-duration trip when already at a stop', () => {

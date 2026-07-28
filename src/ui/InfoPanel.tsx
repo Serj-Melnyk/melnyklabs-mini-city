@@ -1,8 +1,10 @@
-import { useEffect, useRef } from 'react'
-import { panelContent, type PanelLocationId } from '../data/panelContent'
-import { getLocation } from '../data/locations'
+import { useEffect, useRef, type PointerEvent } from 'react'
+import { getPanelContent, type PanelLocationId } from '../data/panelContent'
+import { getLocalizedLocation } from '../data/locations'
+import { uiCopy, useLocale } from '../i18n/locale'
 import { useCityStore } from '../store/useCityStore'
 import { ContactForm } from './ContactForm'
+import { isPanelDismissSwipe } from './panelGestures'
 
 function ArrowIcon() {
   return (
@@ -18,11 +20,14 @@ export function InfoPanel() {
   const navigationSequence = useCityStore((state) => state.navigationSequence)
   const closePanel = useCityStore((state) => state.closePanel)
   const setActiveLocation = useCityStore((state) => state.setActiveLocation)
+  const { locale } = useLocale()
   const headingRef = useRef<HTMLHeadingElement>(null)
-  const location = getLocation(activeLocation)
+  const swipeStart = useRef<{ pointerId: number; x: number; y: number } | null>(null)
+  const location = getLocalizedLocation(activeLocation, locale)
   const content = activeLocation === 'plaza'
     ? null
-    : panelContent[activeLocation as PanelLocationId]
+    : getPanelContent(locale, activeLocation as PanelLocationId)
+  const copy = uiCopy[locale]
 
   useEffect(() => {
     if (!isPanelOpen) return
@@ -41,29 +46,71 @@ export function InfoPanel() {
     return () => window.removeEventListener('keydown', handleKeyDown)
   }, [closePanel, isPanelOpen])
 
+  const beginDismissSwipe = (event: PointerEvent<HTMLElement>) => {
+    if (event.pointerType !== 'touch' || event.button !== 0) return
+
+    const target = event.target as HTMLElement
+    if (target.closest('button, a, input, select, textarea, .panel-scroll')) return
+
+    swipeStart.current = {
+      pointerId: event.pointerId,
+      x: event.clientX,
+      y: event.clientY,
+    }
+  }
+
+  const endDismissSwipe = (event: PointerEvent<HTMLElement>) => {
+    const start = swipeStart.current
+    swipeStart.current = null
+
+    if (!start || start.pointerId !== event.pointerId) return
+
+    if (isPanelDismissSwipe({
+      startX: start.x,
+      startY: start.y,
+      endX: event.clientX,
+      endY: event.clientY,
+    })) {
+      closePanel()
+    }
+  }
+
   if (!content) return null
 
   return (
-    <aside
-      className={`info-panel ${isPanelOpen ? 'is-open' : ''}`}
-      aria-hidden={!isPanelOpen}
-      aria-labelledby="panel-title"
-      aria-describedby="panel-introduction"
-      inert={!isPanelOpen}
-      role="dialog"
-    >
-      <button className="panel-close" type="button" aria-label="Close information panel" onClick={closePanel}>
+    <>
+      {isPanelOpen && (
+        <div
+          className="panel-dismiss-layer"
+          aria-hidden="true"
+          onPointerDown={closePanel}
+        />
+      )}
+      <aside
+        className={`info-panel ${isPanelOpen ? 'is-open' : ''}`}
+        aria-hidden={!isPanelOpen}
+        aria-labelledby="panel-title"
+        aria-describedby="panel-introduction"
+        inert={!isPanelOpen}
+        role="dialog"
+        onPointerDown={beginDismissSwipe}
+        onPointerUp={endDismissSwipe}
+        onPointerCancel={() => { swipeStart.current = null }}
+      >
+      <button className="panel-close" type="button" aria-label={copy.closePanel} onClick={closePanel}>
         <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
           <path d="m5 5 10 10M15 5 5 15" fill="none" stroke="currentColor" strokeLinecap="round" strokeWidth="1.6" />
         </svg>
       </button>
 
-      <div className="panel-scroll">
+      <div className="panel-header">
         <p className="panel-index">{String(locationsIndex(activeLocation)).padStart(2, '0')} / 05</p>
         <p className="panel-kicker">{content.eyebrow}</p>
         <h2 id="panel-title" ref={headingRef} tabIndex={-1}>{location.title}</h2>
         <p className="panel-introduction" id="panel-introduction">{content.introduction}</p>
+      </div>
 
+      <div className="panel-scroll">
         <div className="panel-items">
           {content.items.map((item, index) => (
             <article className="panel-item" key={item.title}>
@@ -87,14 +134,21 @@ export function InfoPanel() {
             </button>
           )}
           {content.links?.map((link) => (
-            <a className="text-action" href={link.href} target="_blank" rel="noreferrer" key={link.href}>
+            <a
+              className="text-action"
+              href={link.href}
+              target={link.href.startsWith('http') ? '_blank' : undefined}
+              rel={link.href.startsWith('http') ? 'noreferrer' : undefined}
+              key={link.href}
+            >
               {link.label}
               <ArrowIcon />
             </a>
           ))}
         </div>
       </div>
-    </aside>
+      </aside>
+    </>
   )
 }
 
