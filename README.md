@@ -26,7 +26,7 @@ npm run build
 The GitHub Pages build uses the repository base path:
 
 ```bash
-npm run build -- --base=/melnyklabs-mini-city/
+npm run build -- --base=/
 ```
 
 ## Controls
@@ -76,5 +76,4 @@ The endpoint receives `name`, `email`, `projectType`, `message`, and `source`.
 ## Deployment
 
 `.github/workflows/deploy-pages.yml` validates and deploys `main` to GitHub
-Pages. The expected public URL is
-`https://serj-melnyk.github.io/melnyklabs-mini-city/`.
+Pages behind the custom domain. The public URL is `https://melnyklabs.com/`.
