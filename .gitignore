@@ -4,3 +4,5 @@ coverage/
 .DS_Store
 *.local
 npm-debug.log*
+__pycache__/
+*.blend1

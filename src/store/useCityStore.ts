@@ -48,7 +48,9 @@ export const useCityStore = create<CityState>((set) => ({
 
       return {
         activeLocation,
-        isPanelOpen: state.carEnabled ? false : activeLocation !== 'plaza',
+        // Keep the city unobstructed during travel. The destination card is
+        // revealed by completeCarTrip only after the car reaches the stop.
+        isPanelOpen: activeLocation !== 'plaza' && !state.carEnabled,
         navigationSequence: token,
         navigationRequest: { id: activeLocation, token },
         carStatus: state.carEnabled ? 'driving' : 'arrived',

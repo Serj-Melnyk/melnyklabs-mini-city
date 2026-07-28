@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { visibleLocations } from '../data/locations'
+import { getLocalizedVisibleLocations } from '../data/locations'
+import { uiCopy, useLocale } from '../i18n/locale'
 import { useCityStore } from '../store/useCityStore'
 
 export function Navigation() {
@@ -7,16 +8,21 @@ export function Navigation() {
   const activeLocation = useCityStore((state) => state.activeLocation)
   const setActiveLocation = useCityStore((state) => state.setActiveLocation)
   const setHoveredLocation = useCityStore((state) => state.setHoveredLocation)
+  const { locale, setLocale } = useLocale()
+  const locations = getLocalizedVisibleLocations(locale)
+  const copy = uiCopy[locale]
 
-  const navigate = (id: (typeof visibleLocations)[number]['id']) => {
+  const navigate = (id: (typeof locations)[number]['id']) => {
     setActiveLocation(id)
     setMenuOpen(false)
   }
 
   return (
     <header className="site-header">
-      <button className="brand" type="button" onClick={() => navigate('plaza')}>
-        MelnykLabs
+      <button className="brand" type="button" onClick={() => navigate('plaza')} aria-label="Melnyk Labs">
+        <span>Melnyk</span>
+        <span className="brand-star" aria-hidden="true">★</span>
+        <span>Labs</span>
       </button>
       <button
         className="menu-toggle"
@@ -25,10 +31,10 @@ export function Navigation() {
         aria-controls="primary-navigation"
         onClick={() => setMenuOpen((open) => !open)}
       >
-        {menuOpen ? 'Close' : 'Menu'}
+        {menuOpen ? copy.close : copy.menu}
       </button>
-      <nav id="primary-navigation" className={menuOpen ? 'nav-open' : ''} aria-label="Primary navigation">
-        {visibleLocations.map((location) => (
+      <nav id="primary-navigation" className={menuOpen ? 'nav-open' : ''} aria-label={copy.primaryNavigation}>
+        {locations.map((location) => (
           <button
             key={location.id}
             type="button"
@@ -43,6 +49,25 @@ export function Navigation() {
           </button>
         ))}
       </nav>
+      <div className="language-switcher" aria-label={copy.language}>
+        <button
+          type="button"
+          aria-label={copy.switchToEnglish}
+          aria-pressed={locale === 'en'}
+          onClick={() => setLocale('en')}
+        >
+          EN
+        </button>
+        <span aria-hidden="true">/</span>
+        <button
+          type="button"
+          aria-label={copy.switchToUkrainian}
+          aria-pressed={locale === 'uk'}
+          onClick={() => setLocale('uk')}
+        >
+          UA
+        </button>
+      </div>
     </header>
   )
 }

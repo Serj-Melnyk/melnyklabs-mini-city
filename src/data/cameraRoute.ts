@@ -30,8 +30,8 @@ export const cameraRoute: CameraStop[] = [
   {
     id: 'overview',
     progress: 1,
-    position: [12.4, 12.4, 16.4],
-    target: [0, -1.15, 0],
+    position: [0, 14.2, 21.5],
+    target: [0, 0.1, 0],
   },
 ]
 

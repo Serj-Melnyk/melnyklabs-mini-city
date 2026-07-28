@@ -271,7 +271,10 @@ def build_studio():
     reset_scene()
     navy = material("Studio navy", PALETTE["ink"])
     teal = material("Studio teal", PALETTE["mint"])
+    code_background = material("Studio code background", "#09182b")
+    code_mark = material("Studio code mark", "#4be3ca")
     trim = material("Cream trim", PALETTE["cream"])
+    hardware = material("Studio roof hardware", PALETTE["lavender_dark"])
     glass = material("Studio glass", PALETTE["glass"], roughness=0.36, metallic=0.08, emission=PALETTE["glass_light"])
     green = material("Planter leaves", PALETTE["green"])
     wood = material("Planter", PALETTE["wood"])
@@ -282,12 +285,35 @@ def build_studio():
     box("StudioFrameBottom", (3.28, 0.12, 0.12), (0, -1.74, 1.25), teal, bevel=0.035)
     box("StudioTealFrame", (3.34, 0.2, 2.54), (0, 1.68, 0), teal, bevel=0.06)
     box("StudioRoof", (2.76, 0.28, 1.96), (0, 1.94, 0), trim, bevel=0.08)
+    # Recreate the reference Studio's small stepped skyline without changing
+    # its anchored footprint or interaction bounds.
+    box("StudioRoofTray", (2.48, 0.12, 1.72), (0, 2.11, 0), navy, bevel=0.045)
+    box("StudioRoofUnitLarge", (0.72, 0.28, 0.56), (0.76, 2.31, -0.42), trim, bevel=0.045)
+    box("StudioRoofUnitSmall", (0.48, 0.15, 0.38), (-0.48, 2.21, 0.12), hardware, bevel=0.035)
     box("StudioDoor", (0.68, 1.0, 0.12), (0, -1.28, 1.23), glass, bevel=0.03)
     window_row(2.5, 0.62, 0.8, 3, 1.23, glass, "StudioUpperWindow")
     window_row(2.5, 0.54, -0.45, 3, 1.23, glass, "StudioLowerWindow")
-    box("CodeSign", (0.86, 0.62, 0.1), (0, 0.72, 1.31), teal, bevel=0.08)
-    box("CodeSlash", (0.08, 0.38, 0.06), (0, 0.72, 1.38), trim, bevel=0.02, rotation=(0, math.radians(18), 0))
+    # Match the supplied MelnykLabs code-mark: dark rounded plaque, teal
+    # chevrons, and the central forward slash.
+    box("CodeMarkPanel", (1.1, 0.72, 0.1), (0, 0.72, 1.31), code_background, bevel=0.1)
+    for name, x, y, rotation in (
+        ("CodeMarkLeftTop", -0.28, 0.83, 45),
+        ("CodeMarkLeftBottom", -0.28, 0.61, -45),
+        ("CodeMarkRightTop", 0.28, 0.83, -45),
+        ("CodeMarkRightBottom", 0.28, 0.61, 45),
+    ):
+        box(name, (0.075, 0.28, 0.06), (x, y, 1.38), code_mark, bevel=0.018, rotation=(0, math.radians(rotation), 0))
+    box("CodeMarkSlash", (0.075, 0.52, 0.06), (0, 0.72, 1.39), code_mark, bevel=0.018, rotation=(0, math.radians(-15), 0))
     facade_text("StudioLabel", "DEVELOPER\nSTUDIO", (0, 0.08, 1.37), trim, size=0.18)
+    box("StudioEntryCanopy", (1.34, 0.12, 0.52), (0.45, -0.72, 1.5), teal, bevel=0.035, rotation=(math.radians(-8), 0, 0))
+    for index, width in enumerate((0.82, 0.62, 0.42)):
+        box(
+            f"StudioStep_{index}",
+            (width, 0.08, 0.3),
+            (0, -1.67 + index * 0.08, 1.4 + index * 0.09),
+            trim,
+            bevel=0.02,
+        )
     planter(-1.05, -1.62, 1.24, wood, green, "StudioPlanterLeft")
     planter(1.05, -1.62, 1.24, wood, green, "StudioPlanterRight")
     export_asset("developer-studio.glb")
@@ -305,6 +331,8 @@ def build_projects():
     box("ProjectBody", (2.8, 2.3, 2.4), (0, 0, 0), mustard, bevel=0.14)
     box("ProjectCornice", (3.02, 0.28, 2.58), (0, 1.05, 0), deep, bevel=0.06)
     box("ProjectRoof", (2.48, 0.24, 2.0), (0, 1.33, 0), cream, bevel=0.07)
+    box("ProjectRoofInset", (2.2, 0.08, 1.72), (0, 1.48, 0), deep, bevel=0.035)
+    box("ProjectRoofUnit", (0.62, 0.22, 0.46), (0.7, 1.64, -0.38), cream, bevel=0.04)
     box("ProjectSign", (2.0, 0.58, 0.11), (0, 0.5, 1.25), deep, bevel=0.06)
     facade_text("ProjectLabel", "PROJECT\nDISTRICT 3", (0, 0.5, 1.32), cream, size=0.17)
     box("ProjectDoor", (0.62, 0.9, 0.1), (0.46, -0.7, 1.24), glass, bevel=0.03)
@@ -314,6 +342,14 @@ def build_projects():
         box(f"Awning_{index}", (0.46, 0.18, 0.64), (x, -0.16, 1.48), awning_mat, bevel=0.035, rotation=(math.radians(-10), 0, 0))
     planter(-0.92, -0.98, 1.27, wood, green, "ProjectPlanterLeft")
     planter(0.92, -0.98, 1.27, wood, green, "ProjectPlanterRight")
+    for index, width in enumerate((1.18, 0.92, 0.66)):
+        box(
+            f"ProjectStep_{index}",
+            (width, 0.07, 0.26),
+            (0.18, -1.16 + index * 0.07, 1.43 + index * 0.08),
+            cream,
+            bevel=0.018,
+        )
     export_asset("project-district.glb")
 
 
@@ -331,6 +367,7 @@ def build_project_one():
     box("DistrictOneInset", (2.58, 2.34, 0.14), (0, 0.02, 1.23), coral_light, bevel=0.08)
     box("DistrictOneCornice", (3.18, 0.26, 2.58), (0, 1.3, 0), dark, bevel=0.06)
     box("DistrictOneRoof", (2.72, 0.22, 2.06), (0, 1.55, 0), cream, bevel=0.07)
+    box("DistrictOneRoofInset", (2.46, 0.08, 1.8), (0, 1.68, 0), dark, bevel=0.035)
     box("DistrictOneRoofCap", (0.62, 0.28, 0.5), (-0.7, 1.75, -0.35), dark, bevel=0.06)
     box("DistrictOneSign", (1.84, 0.62, 0.11), (0.37, 0.62, 1.34), dark, bevel=0.05)
     facade_text("DistrictOneLabel", "PROJECT\nDISTRICT 1", (0.37, 0.62, 1.41), cream, size=0.17)
@@ -350,6 +387,14 @@ def build_project_one():
     box("DistrictOneIcon", (0.22, 0.3, 0.08), (-0.9, 0.66, 1.42), coral_light, bevel=0.035)
     planter(-1.0, -1.12, 1.36, wood, green, "DistrictOnePlanterLeft")
     planter(1.0, -1.12, 1.36, wood, green, "DistrictOnePlanterRight")
+    for index, width in enumerate((1.12, 0.86, 0.62)):
+        box(
+            f"DistrictOneStep_{index}",
+            (width, 0.07, 0.26),
+            (0.16, -1.45 + index * 0.07, 1.5 + index * 0.08),
+            cream,
+            bevel=0.018,
+        )
     export_asset("project-district-one.glb")
 
 
@@ -401,9 +446,11 @@ def build_garage():
     lavender = material("Garage lavender", PALETTE["lavender"])
     dark = material("Garage dark", PALETTE["lavender_dark"])
     cream = material("Garage trim", PALETTE["cream"])
-    coral = material("Garage marker", PALETTE["coral"])
+    marker = material("Garage marker", PALETTE["mustard"])
     box("GarageBody", (3.0, 2.0, 2.4), (0, 0, 0), lavender, bevel=0.13)
     box("GarageRoof", (3.18, 0.25, 2.56), (0, 1.04, 0), dark, bevel=0.06)
+    box("GarageRoofInset", (2.78, 0.08, 2.16), (0, 1.19, 0), lavender, bevel=0.035)
+    box("GarageVent", (0.7, 0.12, 0.46), (-0.72, 1.32, -0.35), dark, bevel=0.03)
     box("GarageDoor", (1.72, 1.12, 0.12), (-0.32, -0.38, 1.24), dark, bevel=0.035)
     for index in range(5):
         box(f"GarageDoorSlat_{index}", (1.55, 0.035, 0.025), (-0.32, -0.8 + index * 0.24, 1.32), cream)
@@ -412,7 +459,7 @@ def build_garage():
     box("WrenchStem", (0.12, 0.46, 0.08), (0.72, 0.64, 1.33), dark, bevel=0.025, rotation=(0, math.radians(-28), 0))
     cylinder("WrenchHead", 0.16, 0.08, (0.83, 0.84, 1.34), dark, vertices=8, rotation=(math.pi / 2, 0, 0))
     for index, x in enumerate((0.75, 1.05, 1.33)):
-        cylinder(f"Bollard_{index}", 0.09, 0.5, (x, -0.7, 1.33), coral if index == 1 else cream, vertices=12, bevel=0.02)
+        cylinder(f"Bollard_{index}", 0.09, 0.42 + index * 0.06, (x, -0.7, 1.33), marker, vertices=12, bevel=0.02)
     export_asset("service-garage.glb")
 
 
@@ -425,9 +472,21 @@ def build_lab():
     cream = material("Lab trim", PALETTE["cream"])
     box("LabBody", (3.4, 1.7, 2.4), (0, 0, 0), teal, bevel=0.14)
     box("LabRoof", (3.12, 0.22, 2.1), (0, 0.96, 0), dark, bevel=0.06)
+    box("LabRoofInset", (2.76, 0.07, 1.72), (0, 1.1, 0), cream, bevel=0.035)
+    box("LabCornice", (3.5, 0.1, 2.5), (0, 0.77, 0), mint, bevel=0.04)
     window_row(2.75, 0.62, -0.32, 4, 1.23, glass, "LabWindow")
     box("LabDoor", (0.62, 0.9, 0.1), (1.02, -0.42, 1.24), dark, bevel=0.03)
     facade_text("LabLabel", "INNOVATION\nLAB", (-0.62, 0.38, 1.31), cream, size=0.18)
+    for index, x in enumerate((-1.1, -0.55, 0.0, 0.55, 1.1)):
+        awning_material = cream if index % 2 == 0 else mint
+        box(
+            f"LabAwning_{index}",
+            (0.5, 0.14, 0.52),
+            (x, -0.02, 1.46),
+            awning_material,
+            bevel=0.025,
+            rotation=(math.radians(-9), 0, 0),
+        )
     cylinder("DomeBase", 0.73, 0.12, (-0.55, 1.13, 0), cream, vertices=12)
     bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=0.62, location=web_location((-0.55, 1.39, 0)))
     dome = bpy.context.object
@@ -449,6 +508,8 @@ def build_contact():
     metal = material("Dish metal", PALETTE["lavender"], roughness=0.55, metallic=0.22)
     box("ContactBody", (2.8, 2.2, 2.4), (0, 0, 0), cream, bevel=0.14)
     box("ContactRoof", (2.52, 0.23, 2.06), (0, 1.22, 0), dark, bevel=0.06)
+    box("ContactRoofInset", (2.18, 0.07, 1.72), (0, 1.36, 0), cream, bevel=0.035)
+    box("ContactRoofUnit", (0.72, 0.18, 0.46), (-0.65, 1.53, -0.3), cream, bevel=0.035)
     box("ContactDoor", (0.7, 1.05, 0.12), (-0.48, -0.58, 1.24), dark, bevel=0.035)
     box("ContactWindow", (0.94, 0.62, 0.1), (0.58, -0.2, 1.24), dark, bevel=0.035)
     facade_text("ContactLabel", "CONTACT\nSTATION", (0.58, 0.42, 1.31), dark, size=0.17)
@@ -463,6 +524,14 @@ def build_contact():
     finish_object(dish, metal)
     box("MailboxPost", (0.11, 0.74, 0.11), (1.3, -0.74, 1.28), dark, bevel=0.025)
     box("Mailbox", (0.48, 0.46, 0.34), (1.3, -0.28, 1.28), coral, bevel=0.08)
+    for index, width in enumerate((1.08, 0.82, 0.56)):
+        box(
+            f"ContactStep_{index}",
+            (width, 0.07, 0.25),
+            (-0.18, -1.14 + index * 0.07, 1.43 + index * 0.08),
+            cream,
+            bevel=0.018,
+        )
     export_asset("contact-station.glb")
 
 
@@ -531,13 +600,12 @@ def build_car():
     for side in (-0.2, 0.2):
         box(f"Headlight_{side}", (0.055, 0.09, 0.18), (0.94, 0.25, side), cream, bevel=0.018)
         box(f"TailLight_{side}", (0.045, 0.09, 0.2), (-0.96, 0.34, side), tail, bevel=0.018)
-    box("SportsAccent", (0.48, 0.035, 0.05), (0.45, 0.47, 0), coral_light, bevel=0.012)
     export_asset("melnyklabs-sports-car.glb")
 
 
 def build_guide():
     reset_scene()
-    green = material("Guide shirt", PALETTE["green"])
+    yellow = material("Guide shirt", PALETTE["mustard"])
     skin = material("Guide skin", PALETTE["skin"])
     dark = material("Guide navy", PALETTE["ink"])
     hair = material("Guide hair", PALETTE["wood"])
@@ -552,7 +620,7 @@ def build_guide():
     for pivot in (body_pivot, head_pivot, left_arm_pivot, right_arm_pivot, left_leg_pivot, right_leg_pivot):
         parent_keep_world(pivot, root)
 
-    body = cylinder("GuideBody", 0.24, 0.74, (0, 0.98, 0), green, vertices=12, bevel=0.05)
+    body = cylinder("GuideBody", 0.24, 0.74, (0, 0.98, 0), yellow, vertices=12, bevel=0.05)
     head = sphere("GuideHead", 0.27, (0, 1.52, 0), skin, subdivisions=2)
     hair_cap = sphere("GuideHair", 0.23, (0, 1.71, -0.04), hair, subdivisions=1)
     for obj in (body,):
@@ -560,8 +628,8 @@ def build_guide():
     for obj in (head, hair_cap):
         parent_keep_world(obj, head_pivot)
 
-    left_arm = cylinder("GuideLeftArm", 0.08, 0.5, (-0.29, 0.93, 0), green, vertices=10, bevel=0.025)
-    right_arm = cylinder("GuideRightArm", 0.08, 0.5, (0.29, 0.93, 0), green, vertices=10, bevel=0.025)
+    left_arm = cylinder("GuideLeftArm", 0.08, 0.5, (-0.29, 0.93, 0), yellow, vertices=10, bevel=0.025)
+    right_arm = cylinder("GuideRightArm", 0.08, 0.5, (0.29, 0.93, 0), yellow, vertices=10, bevel=0.025)
     left_leg = cylinder("GuideLeftLeg", 0.095, 0.52, (-0.12, 0.33, 0), dark, vertices=10, bevel=0.025)
     right_leg = cylinder("GuideRightLeg", 0.095, 0.52, (0.12, 0.33, 0), dark, vertices=10, bevel=0.025)
     parent_keep_world(left_arm, left_arm_pivot)

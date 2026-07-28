@@ -1,6 +1,6 @@
 # MelnykLabs Mini City — Living Implementation Plan
 
-Last updated: 2026-07-21
+Last updated: 2026-07-24
 
 ## Architecture
 
@@ -671,3 +671,487 @@ Completed locally on 2026-07-21 after character-walk QA:
   application error; the existing upstream Three.js `Clock` warning remains;
 - passed lint, TypeScript, 36/36 tests, and the GitHub Pages base-path
   production build.
+
+### Six-building coordinate pass
+
+Completed locally on 2026-07-21 as a deliberately isolated composition step:
+
+- reduced the rendered inventory from seven buildings to the six-building
+  reference skeleton while keeping the Lab content available in semantic HTML;
+- locked Project District 1, Developer Studio, and Project District 3 into the
+  back row, Project District 2 and Service Garage into the side pair, and
+  Contact Station into the lower foreground sector;
+- moved Contact Station right so it does not cover the navigation car;
+- updated overview and location cameras, car stops, guide targets, building
+  scales, foundations, and approaches from the same coordinate data;
+- removed the environment-detail layer from this approval pass so no tree,
+  bench, or lamp occupies the road or obscures a building;
+- improved navigation responsiveness by opening content immediately, keeping
+  the route camera stable while the car travels, and stopping automatic guide
+  walks on every menu selection;
+- captured and compared the result at the requested 1440×900 viewport and
+  recorded the building-only evidence in `design-qa.md`.
+
+Next: wait for owner approval of building coordinates and rotations. Restore
+trees first, then benches and lamps, with a separate visual check after each
+category.
+
+### Contact Station foundation alignment
+
+Completed locally on 2026-07-22:
+
+- measured the authored GLB lower bound, restored uniform model proportions,
+  and corrected Contact Station's vertical position from `1.4` to `0.97`;
+- aligned the scaled model base with the top of its generated foundation;
+- added a location regression assertion and verified the Contact navigation
+  state at desktop and mobile viewport sizes.
+
+### Project District 3 frontage cleanup
+
+Completed locally on 2026-07-22:
+
+- removed only the Project District 3 driveway slab identified in the browser
+  review;
+- preserved the building foundation, circular road, crosswalks, and car route.
+
+### Reference composition reconstruction
+
+Status: **in progress** — the owner selected the clearer six-building scene
+in `docs/design/melnyklabs-hover-labels-reference.png` as the primary city
+composition target on 2026-07-22. The seven-building landing image remains the
+source for the hero shell, but not for physical city inventory.
+
+1. Lock the six-building reference composition and keep the Lab accessible in
+   semantic HTML navigation.
+2. Match the overview camera, tabletop silhouette, ring road, and central
+   plaza before adding environmental detail.
+3. Restore reference-placed trees, benches, lamps, crossings, and façades
+   without placing any prop in the car corridor.
+4. Run a same-viewport visual comparison and repair every actionable P0–P2
+   difference before moving to polish.
+
+Current progress on 2026-07-22:
+
+- The six-building map is locked and verified in the browser at 1440×900.
+  The Lab remains in the accessible HTML navigation, without adding a seventh
+  building to the reference composition.
+- The main overview now shows all six façades, the central obelisk, guide,
+  vehicle, road, foundations, and a working compact hover label.
+- The six building centres are now explicitly locked to the approved map:
+  Studio back-centre; Districts 1 and 3 on the back-left/back-right pair;
+  District 2 and Service Garage on the side pair; Contact Station on the
+  front-centre. Camera targets, curbside car stops, and guide point targets are
+  derived from the same location data, so a later camera pass cannot quietly
+  change the city map.
+- Building yaw is separately reference-driven: the visual façades of District
+  3, District 2, Service Garage, and Contact Station face the overview camera
+  so their signs, doors, awnings, and garage opening remain visible. Their
+  foundation pads use those same yaw values, while the car route stays on its
+  independent one-way ring.
+- The foreground pair is depth-matched in the centered overview: District 2
+  is lower-left, Service Garage lower-right, and Contact Station front-centre;
+  the initial car stop sits on the front-left road arc. Their camera-safe
+  coordinates are kept as data and covered by location tests rather than
+  hand-tuned within a scene component.
+- Secondary cast shadows were removed from instanced city furniture to keep the
+  full-quality 1440×900 visual check reliable; authored buildings retain the
+  primary directional shadows.
+- The circular platform was replaced with a twelve-edge cut-corner footprint
+  and two structural layers. The reference-like contour now contains every
+  building, car stop, and road without clipping.
+- Luminaires now use the warm cream/amber balance of the reference instead of
+  neutral white bulbs; no browser console error was introduced.
+- Road and central-plaza surfaces now separate the light lavender tabletop,
+  dark driving ring, warm kerbs, raised twelve-sided paving, and the existing
+  monument basin. This fixes the earlier inverted road/tabletop value contrast.
+- The central plaza now has two inset twelve-sided paver rings and quiet radial
+  seams; every building pad has a thin shared curb derived from that building's
+  configured dimensions and rotation. These additions increase the reference
+  depth cues without adding a long driveway or moving an object into the car
+  lane.
+- The landmark now sits inside a three-tier octagonal plinth whose dark base,
+  warm stone middle, and light cap echo the reference monument. It is layered
+  wholly inside the pedestrian plaza and does not alter the guide clearance or
+  vehicle ring.
+- The tabletop now has three visible stepped structural bands rather than a
+  flat two-layer slab. The intermediate inset makes the deep navy lower edge
+  read like the reference's crafted, thick diorama base at the foreground.
+- Trees, benches, lamps, and shrub clusters are now asserted against the car
+  corridor in data tests. Two front lamps were also moved inward from the road
+  band onto the plaza paving. The final screenshot pass will tune their exact
+  screen placement without letting them drift onto the road.
+- Bench backs now use each bench's own local rotation when offsetting from the
+  seat, so the paired wood back and dark legs remain coherent at the diagonal
+  reference poses rather than shearing sideways on the plaza.
+- Tree trunks and crowns were reduced as a shared geometry scale rather than
+  by deleting trees. The existing 19 reference clusters remain in place, but
+  the greenery now frames façades and the monument instead of competing with
+  the building hierarchy.
+- Added small road-facing shrub groups around Studio, Districts 1 and 3,
+  Garage, and Contact. Every new shrub is outside the ring's tested clearance,
+  so the added reference density cannot block the one-way car route.
+- Removed the small hood accent identified in the navigation-car review. The
+  original Blender source no longer creates it, and the production GLB omits
+  that node from its rendered scene; an asset regression test protects this
+  exact correction.
+- Next: inspect the streetscape at the source viewport and make the final
+  placement pass one category at a time.
+
+### Crosswalk gap correction — 2026-07-24
+
+Completed locally against
+`docs/design/melnyklabs-hover-labels-reference.png`:
+
+- replaced the façade-derived pedestrian crossings with six named gaps around
+  the reference ring: Contact/Service, Service/District 3, District 3/Studio,
+  Studio/District 1, District 1/District 2, and District 2/Contact;
+- moved every zebra centre onto the asphalt ring and changed each bar from a
+  long radial strip outside the road to a short radial bar repeated across the
+  road, so it reads as a conventional crossing;
+- left the building-pad paths as subdued gray paths only; they no longer define
+  or extend a zebra crossing;
+- added configuration tests that lock all six gaps between their adjacent
+  reference buildings, enforce angular clearance from façades/car-stop rays,
+  and keep every white stripe inside the road.
+
+Validation: `npm run lint`, `npm run typecheck`, `npm test -- --run`
+(45/45), `npm run build`, and `git diff --check` passed. The browser reload at
+full quality completed with the loading layer dismissed and no console errors.
+
+### Crosswalk street-link calibration — 2026-07-24
+
+Source measurements:
+`/Users/serhii/Desktop/Screenshots/Ref.png` and the focused Contact/Service
+crop `/Users/serhii/Desktop/Знімок екрана 2026-07-24 о 12.26.43.png`.
+
+- The reviewed selection made clear that a zebra must be in the **radial street
+  link between the two named buildings**, not on the inner circular vehicle
+  ring. The gap angles remain locked to their adjacent buildings.
+- Added six short, dark radial street links from the ring to their matching
+  building gaps. Zebra centres now sit at radius `6.9` within a dedicated
+  `5.05–7.55` link, including the selected Contact/Service crossing shifted
+  down-right into the intended gap.
+- Moved two trees away from the Studio/District gap links so no tree can stand
+  in a new pedestrian connection.
+
+This radial-link experiment was superseded by the Ref.png composition
+correction below and is not part of the active scene plan.
+
+### Ref.png composition correction — 2026-07-24
+
+The owner clarified the selected source of truth:
+`/Users/serhii/Desktop/Screenshots/Ref.png` has **six** physical buildings.
+The lower-left teal building is Innovation Lab, not a seventh building and not
+Project District 2.
+
+- Innovation Lab now replaces the former Project District 2 slot at the
+  lower-left reference coordinate. Its original `innovation-lab.glb` is the
+  rendered asset, its existing Lab navigation remains intact, and its hover
+  callout now identifies it correctly.
+- The physical city remains: Project District 1, Developer Studio, Project
+  District 3, Innovation Lab, Service Garage, and Contact Station.
+- Removed the rejected radial road spurs and building-pad approach strips.
+  The circular road is continuous again, with six tangential zebra bands placed
+  in the open gaps between the six reference buildings.
+- The overview lens is now calibrated to `40°` to restore the whole tabletop
+  and the lower foreground Contact Station into the same framing family as the
+  source image.
+
+Next: compare the six rendered building silhouettes and their local façade
+details directly against Ref.png before adding any more streetscape detail.
+
+### Ref.png façade and overview pass — 2026-07-24
+
+The active visual truth remains `/Users/serhii/Desktop/Screenshots/Ref.png`.
+
+- Regenerated the project-owned GLB set through the repository's Blender 3.6
+  script, which is compatible with the local system. The shell `blender`
+  binary currently points at Blender 4.5 and cannot export glTF because of a
+  local NumPy/Accelerate linkage failure; `npm run assets:generate` is the
+  supported reproducible command.
+- Added layered roof trays and small roof units to the Studio, Project District
+  1, Project District 3, Innovation Lab, Service Garage, and Contact Station;
+  added compact frontage steps and awnings where the reference uses them.
+  These are original geometry in the existing project-owned GLBs, not a
+  raster substitute.
+- Tightened the overview lens from 40° to 34°. Browser/IAB at 1440×900 now
+  gives the six-building composition the visual weight and foreground reach of
+  Ref.png while retaining every building, the car corridor, and HTML controls.
+- Verified one Lab navigation control and its Innovation Lab destination in
+  the browser; no JavaScript console errors were reported.
+
+Validation: `npm run assets:generate`, `npm run lint`, `npm run typecheck`,
+`npm test -- --run` (45/45), `npm run build`, and `git diff --check` passed.
+
+Next: use a user-adjusted Blender layout file (or continue with image-derived
+coordinate measurements) to make the remaining per-building screen placement
+and street/paver proportions match Ref.png exactly.
+
+### Editable Blender layout handoff — 2026-07-24
+
+Created `art/blender/melnyklabs-mini-city-layout.blend` from the same modular,
+project-owned GLB assets that the React scene renders. The file is an editing
+bridge, not a replacement runtime scene:
+
+- it contains the six physical reference buildings, plaza landmark, car and
+  guide as separate imported assets;
+- each building is parented to an orange `MOVE__*` anchor inside
+  `01_BUILDINGS__MOVE_THESE`, with its current Three.js position, yaw, and
+  scale recorded as custom properties;
+- the platform, road and foundations are provided as a locked visual guide;
+  `CITY_SCENE_ROOT__DO_NOT_MOVE` preserves the existing React world offset;
+- the selected `Ref.png` source is packed into the Overview camera as a
+  Blender viewport reference, so the `.blend` remains self-contained;
+- `tools/blender/create_layout_scene.py` recreates the handoff file using the
+  supported Blender 3.6 executable;
+- `tools/blender/read_layout_transforms.py` reads a returned scene without
+  mutating it, validates that all six anchors remain present, and converts
+  Blender Z-up transforms back into the exact Three.js data contract.
+- The edit scene now also mirrors the current React road dashes, six zebra
+  crossings, 19 tree positions, six benches, eight lamps and shrubs as locked
+  context. This lets location edits be judged against the actual streetscape,
+  not against isolated buildings on an empty platform.
+- The six crossings, six benches and 19 trees are now separate selectable
+  `MOVE__*` anchors, not fixed mesh fragments. Their returned transforms are
+  included in the Blender import payload so the corresponding road, bench and
+  tree data can be updated rather than discarded.
+
+Validation: Blender 3.6 reopened the saved `.blend`, found exactly six
+`MOVE__*` building anchors, verified their coordinates/scales and the packed
+reference image, then rendered a 1440×900 overview preview successfully.
+
+Next: receive the owner-adjusted `.blend`, read the six anchor transforms, and
+apply them to `src/data/locations.ts` plus the dependent route/foundation
+configuration in one reviewed data update.
+
+### Blender layout import — 2026-07-25
+
+Imported the owner-adjusted
+`art/blender/melnyklabs-mini-city-layout.blend` into the React scene without
+replacing its interactive runtime architecture.
+
+- Updated the physical transforms for Project District 3, Innovation Lab,
+  Service Garage, and Contact Station; their camera targets and generated car
+  stops now follow the revised building anchors.
+- Kept precisely the four zebra crossings retained by the owner. Their world
+  positions and yaw are now direct editable data, so they match the Blender
+  approach routes between buildings rather than being reconstructed from a
+  circular-road formula.
+- Imported all six bench positions/yaws and all nineteen tree positions/yaws.
+  Tree and bench components now respect vertical offsets in their source data,
+  so a future Blender lift moves each whole prop rather than splitting its
+  pieces.
+- The rear-left bench now occupies the former Lab guide stop; moved that guide
+  point to the clear front-plaza lane while preserving its Lab pointing target.
+
+Next: run the full validation suite and inspect the updated interactive
+overview at 1440×900 before further visual refinement.
+
+### Blender layout re-import — 2026-07-25
+
+Imported the owner’s subsequent saved layout revision. The four intentional
+crosswalk anchors were moved closer to their chosen inter-building approaches;
+five outer trees were also repositioned. The React data now mirrors those
+anchors exactly. The guide’s former left-hand stop was moved to the existing
+clear front-plaza corridor because the owner has placed a bench in that former
+walking space.
+
+### Diorama ground clearance — 2026-07-25
+
+- Expanded the complete twelve-edge tabletop footprint by 20% while retaining
+  its cut-corner silhouette and all object coordinates.
+- This creates a continuous visible ground margin around every building pad,
+  including the Project District 3 platform at the outer edge.
+
+### Grass and paver ground treatment — 2026-07-25
+
+- Changed the top tabletop surface to low-poly grass while retaining the dark
+  beveled side layers.
+- Added segmented paver approaches from the outer edge of the ring road to
+  the nearby building platforms. They are derived from the configured building
+  coordinates, so later Blender position changes keep their pedestrian paths
+  aligned automatically.
+- Preserved the circular vehicle road, its lane markers, and the four
+  user-placed zebra crossings.
+
+### Inter-building paved paths — 2026-07-25
+
+- Trialled a wide, segmented paver belt between each adjacent pair of building
+  platforms, then removed it after visual review because it made the diorama
+  feel too busy. The grass ground, narrow building approaches and vehicle ring
+  remain the active treatment.
+
+### Studio mark and mini-park details — 2026-07-25
+
+- Replaced the Studio's former simplified plaque with the supplied MelnykLabs
+  code mark: a dark rounded plaque, mint chevrons and central slash. Updated
+  the site favicon to the same supplied source mark.
+- Added small scene props on grass clear of the vehicle loop: a low-poly slide
+  playground, swing set and a small dog. Their positions and rotations are
+  stored in `miniCityDetails` for later editing.
+- Moved Developer Studio 0.5 world units farther from the circular road while
+  keeping its route-aligned car stop and overview camera target in sync.
+
+### Streetscape detail correction — 2026-07-26
+
+- Extended every zebra stripe to the full 1.9-unit width of the circular road.
+- Reversed the swing-frame leg tilt so each support now forms an upright ` /\\ `
+  frame: joined at the crossbar and wider at the ground.
+- Shifted the swing set left on the grass, away from the Lab frontage.
+
+### Arrival-gated information panel — 2026-07-26
+
+- Navigation now closes the destination card while the car is travelling.
+- The selected building card opens only after `completeCarTrip` confirms the
+  car has reached that destination; the non-WebGL fallback remains immediate.
+
+### Cinematic driving camera — 2026-07-26
+
+- Added a driving-only camera mode configured in `src/data/drivingCamera.ts`.
+- While the car travels, the camera uses a stable high orbital overview that
+  frames the full ring road. The car travels through the shot while the camera
+  keeps a fixed three-quarter view, avoiding disorienting chase rotation.
+- On arrival it returns to the selected location’s normal camera view; reduced
+  motion keeps the existing immediate transition.
+
+### Driving shot and crosswalk refinement — 2026-07-26
+
+- Slowed the fixed orbital camera’s damping to make its transition into the
+  driving overview calmer and less abrupt.
+- Increased zebra-stripe spacing while preserving each stripe’s complete
+  inner-curb-to-outer-curb road span.
+
+### Ukrainian interface — 2026-07-27
+
+- Added a persistent `EN / UA` language selector that remembers the choice and
+  exposes it in the URL with `?lang=en` or `?lang=uk` without disturbing the
+  current location hash.
+- Localized all visitor-facing HTML: navigation, hero, hints, loading/fallback
+  states, route labels, hover callouts, panels, contact form, live-region
+  updates, and object tooltips.
+- Kept city geometry, interaction identifiers, camera routing, and the
+  project-owned GLB models unchanged, so the Ukrainian version behaves exactly
+  like the existing English experience.
+
+### Fixed information-panel header — 2026-07-27
+
+- Separated each panel’s location number, title and summary into a fixed
+  header; only the list, contact form and actions now scroll within the card.
+- Preserved the desktop right-side card and the mobile bottom sheet, including
+  the fixed close button and keyboard focus behaviour.
+
+### Contact email — 2026-07-28
+
+- Added `melnyklabs@gmail.com` as a direct `mailto:` action in the Contact
+  Station panel for both English and Ukrainian visitors.
+
+### Header brand treatment — 2026-07-28
+
+- Updated the persistent header brand to `Melnyk ★ Labs`, with a full-height
+  decorative star that matches the brand lettering. The coral accent remains
+  reserved for the underline. The button keeps a concise accessible name and
+  retains its existing city-home navigation.
+
+### Active navigation accent — 2026-07-28
+
+- Updated the persistent navigation so the underline for the active location
+  uses the shared coral accent token. Hover styling remains cream, making the
+  current section distinct without changing the compact navigation layout.
+- Applied the same coral underline to hover and keyboard focus while retaining
+  the existing visible focus ring.
+
+### About-panel voice — 2026-07-28
+
+- Updated the Ukrainian and English About introductions from first-person
+  singular to the studio voice: `Ми створюємо…` / `We build…`.
+
+### Stable window colour on interaction — 2026-07-28
+
+- Excluded authored glass materials from the generic building hover/focus
+  emissive treatment. Developer Studio and Innovation Lab windows now retain
+  their turquoise base colour while the rest of each building can still signal
+  interaction.
+
+### Pedestrian-crossing removal — 2026-07-28
+
+- Removed all configured zebra crossings from the current runtime diorama.
+  The uninterrupted circular road, car route, building pads and surrounding
+  grass remain unchanged.
+
+### Guide colour and wider scene look — 2026-07-28
+
+- Changed the guide character’s shirt and arms from green to the project’s
+  warm mustard yellow, updating the reproducible Blender asset source as well
+  as the runtime GLB.
+- Expanded the desktop pointer-look range from ±12°/±6° to ±16°/±8° so the
+  city can be inspected more freely without losing the guided composition.
+
+### Smooth wheel zoom — 2026-07-28
+
+- Made the mouse wheel over the 3D canvas directly control camera distance;
+  the motion continues through the existing damped camera path rather than
+  stepping between distances.
+- Retained the native guided scroll route outside the canvas and applied the
+  same smooth zoom response to the fixed driving overview. Browser zoom
+  shortcuts and reduced-motion behaviour remain untouched.
+
+### Information-panel dismissal — 2026-07-28
+
+- Added a transparent scene-dismiss layer behind an open information card, so
+  a tap or click on unused city space closes the card without changing the
+  current location.
+- Added a touch-only downward-dismiss gesture from the fixed card header. The
+  threshold deliberately rejects horizontal drags and panel-content scrolling,
+  preserving forms, links and the scrollable body of the card.
+
+### Pointer-look smoothing — 2026-07-28
+
+- Split mouse input into a raw pointer target and a damped pointer value before
+  it changes the camera orbit. This absorbs high-frequency cursor noise rather
+  than letting each pointer event shift the desired camera position directly.
+- Reduced the normal exploration camera’s follow rate slightly, producing a
+  calmer continuous pan while retaining the existing route and zoom controls.
+
+### Low-poly grass texture — 2026-07-28
+
+- Added a restrained layer of irregular low-poly grass facets to the diorama’s
+  upper green surface. The colour variation gives the large grass field depth
+  without external texture files, visual noise on the vehicle road, or changes
+  to building foundations and paths.
+
+### Translucent overlay cards — 2026-07-28
+
+- Reduced the opacity of information panels, fixed panel headers, mobile
+  navigation, route labels, object tooltips and building hover callouts.
+- Increased the restrained backdrop blur and kept the header slightly denser
+  than the scrolling body so the city remains visible without compromising
+  text contrast. A final review lowered each shared overlay surface by another
+  four percentage points for a clearer view of the diorama underneath.
+
+### Project District motto — 2026-07-28
+
+- Updated the Project District 3 hover callout to the studio’s new three-part
+  motto in both locales: `Мрій. Плануй. Створюй.` and
+  `Dream. Plan. Create.`.
+
+### Compact landscape card header — 2026-07-28
+
+- Added a short-landscape breakpoint that reduces the fixed information-card
+  header spacing, title scale and introduction line height while tightening
+  the scrollable rows below it. Standard desktop and portrait layouts keep
+  their existing proportions, while horizontal screens expose more card
+  content without sacrificing the fixed heading.
+
+### Dog silhouette refinement — 2026-07-28
+
+- Rebuilt the small dog’s head from low-poly forms with a narrower skull,
+  projecting muzzle, dark nose, pointed ears, eyes and a small mouth patch.
+  The clearer canine silhouette keeps the existing scene position, scale and
+  lightweight primitive-only rendering.
+
+### Current car documentation render — 2026-07-28
+
+- Added a reproducible Blender preview command for the project-owned sports-car
+  GLB and replaced the stale README image with a render of the current model.
+  The documented car now matches the runtime asset and no longer shows the
+  removed hood ornament.

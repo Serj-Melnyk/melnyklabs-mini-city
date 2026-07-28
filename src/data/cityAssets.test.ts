@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { statSync } from 'node:fs'
+import { readFileSync, statSync } from 'node:fs'
 import { resolve } from 'node:path'
 import {
   carAssetPath,
@@ -26,11 +26,24 @@ describe('production city assets', () => {
       .toBeLessThan(100 * 1024)
   })
 
-  it('includes two original project annex models for the seven-building composition', () => {
-    expect(projectAnnexAssetPaths).toHaveLength(2)
-    expect(new Set(projectAnnexAssetPaths).size).toBe(2)
+  it('keeps the removed hood accent out of the rendered car scene', () => {
+    const file = readFileSync(resolve(process.cwd(), 'public', carAssetPath.slice(1)))
+    const jsonLength = file.readUInt32LE(12)
+    const document = JSON.parse(file.subarray(20, 20 + jsonLength).toString('utf8').trim())
+    const accentIndex = document.nodes.findIndex(
+      (node: { name?: string }) => node.name === 'SportsAccent',
+    )
+
+    expect(document.scenes.every((scene: { nodes?: number[] }) => (
+      scene.nodes?.includes(accentIndex) !== true
+    ))).toBe(true)
+  })
+
+  it('includes the original Project District 1 annex for the six-building composition', () => {
+    expect(projectAnnexAssetPaths).toHaveLength(1)
+    expect(new Set(projectAnnexAssetPaths).size).toBe(1)
     expect(projectAnnexAssetPaths.every((path) => path.endsWith('.glb'))).toBe(true)
-    expect(productionAssetPaths).toHaveLength(10)
+    expect(productionAssetPaths).toHaveLength(9)
   })
 
   it('keeps every model present and the combined GLB payload under 4 MB', () => {

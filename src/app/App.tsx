@@ -12,6 +12,7 @@ import { useReducedMotion } from '../hooks/useReducedMotion'
 import { useCityNavigation } from '../hooks/useCityNavigation'
 import { useCityDeepLinks } from '../hooks/useCityDeepLinks'
 import { useDeviceQuality } from '../hooks/useDeviceQuality'
+import { uiCopy, useLocale } from '../i18n/locale'
 
 const CityCanvas = lazy(async () => {
   const module = await import('../scene/CityCanvas')
@@ -41,6 +42,8 @@ export function App() {
   const scrollProgress = useCityStore((state) => state.scrollProgress)
   const reducedMotion = useReducedMotion()
   const qualityMode = useDeviceQuality()
+  const { locale } = useLocale()
+  const copy = uiCopy[locale]
   useCityNavigation()
   useCityDeepLinks()
 
@@ -52,11 +55,11 @@ export function App() {
     <main className="app-shell" data-quality={qualityMode}>
       <div className="experience-shell">
         <a className="skip-link" href="#city-content">
-          Skip the 3D scene
+          {copy.skipScene}
         </a>
         <Navigation />
 
-        <section className="scene-shell" aria-label="Interactive city overview">
+        <section className="scene-shell" aria-label={copy.sceneLabel}>
           {webGLAvailable ? (
             <Suspense fallback={null}>
               <CityCanvas
@@ -75,10 +78,10 @@ export function App() {
           id="city-content"
           aria-labelledby="hero-title"
         >
-          <h1 id="hero-title">Digital products,<br />built with curiosity.</h1>
-          <p>Explore a small city of selected work, experiments and ideas.</p>
+          <h1 id="hero-title">{copy.heroTitle}</h1>
+          <p>{copy.heroDescription}</p>
           <button type="button" onClick={() => setActiveLocation('about')}>
-            Explore the city
+            {copy.exploreCity}
             <span aria-hidden="true">→</span>
           </button>
         </section>

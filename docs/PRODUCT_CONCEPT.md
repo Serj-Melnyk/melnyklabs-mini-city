@@ -17,19 +17,31 @@ The primary interactions are:
 - interact with a guide character for short orientation cues;
 - use the persistent HTML menu at any time.
 
+## Reference priority
+
+The physical city must follow
+[`melnyklabs-hover-labels-reference.png`](design/melnyklabs-hover-labels-reference.png).
+It is the single source of truth for the six-building map, camera composition,
+roads, plaza, vehicle, guide, trees, benches, lamps, and hover labels. The
+landing-page reference is used only for the surrounding header, hero, CTA,
+palette, and typography. Do not infer additional physical buildings from the
+landing reference.
+
 ## City map
 
 ```text
-                    Developer Studio
-                           │
-        Innovation Lab ─ Central Plaza ─ Project District
-                │          │              │
-        Service Garage ─ Road / Taxi ─ Contact Station
+     Project District 1 — Developer Studio — Project District 3
+              \\                 │                 /
+      Innovation Lab — Central Plaza / road — Service Garage
+                               │
+                        Contact Station
 ```
 
-A ring road connects the core locations. Central Plaza is the entry point and
-contains the MelnykLabs identity, short introduction, city map, helper
-character, and primary “Explore the city” action.
+A ring road connects the six physical locations. Central Plaza is the entry
+point and contains the MelnykLabs identity, short introduction, city map,
+helper character, and primary “Explore the city” action. Innovation Lab stays
+available through accessible HTML navigation and content as its lower-left
+physical building; it does not add a seventh building to this scene.
 
 ## Locations and objects
 
@@ -70,7 +82,7 @@ Planned camera checkpoints:
 | 88% | Contact Station |
 | 100% | City overview |
 
-Pointer look is constrained to roughly ±12° horizontally and ±6° vertically.
+Pointer look is constrained to roughly ±16° horizontally and ±8° vertically.
 
 ## Overlay interface
 
@@ -93,14 +105,15 @@ close button.
 
 The approved Milestone 1 visual reference is
 [`docs/design/melnyklabs-mini-city-concept.png`](design/melnyklabs-mini-city-concept.png).
-The detailed production target supplied on 2026-07-21 is
-[`docs/design/melnyklabs-mini-city-reference.png`](design/melnyklabs-mini-city-reference.png).
-It is the source of truth for the final city density, building inventory,
-façade signage, street detail, lighting balance, and first-viewport framing.
-The approved interaction-state reference is
-[`docs/design/melnyklabs-hover-labels-reference.png`](design/melnyklabs-hover-labels-reference.png).
-It adds compact two-line callouts above hovered buildings and retains the
-original MelnykLabs guide character as part of the final city scene.
+The landing-page reference remains
+[`docs/design/melnyklabs-mini-city-reference.png`](design/melnyklabs-mini-city-reference.png)
+for the header, hero copy, CTA, and overall visual language. The approved
+scene-composition target is
+[`docs/design/melnyklabs-hover-labels-reference.png`](design/melnyklabs-hover-labels-reference.png):
+its clearer six-building layout is the source of truth for city coordinates,
+building inventory, road shape, plaza, and callout geometry. It also defines
+the compact two-line callouts above hovered buildings and retains the original
+MelnykLabs guide character as part of the final city scene.
 
 ## Mobile and quality strategy
 

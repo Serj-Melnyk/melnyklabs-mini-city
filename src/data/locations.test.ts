@@ -25,6 +25,7 @@ describe('city locations', () => {
   it('keeps the plaza out of the main navigation', () => {
     expect(visibleLocations).toHaveLength(5)
     expect(getLocation('plaza').title).toBe('Central Plaza')
+    expect(getLocation('plaza').cameraPosition).toEqual([0, 14.2, 21.5])
   })
 
   it('keeps every building beyond the car road with a visible safety gap', () => {
@@ -45,14 +46,48 @@ describe('city locations', () => {
 
       expect(stopRadius).toBeCloseTo(carRouteConfig.radius, 1)
       expect(Math.abs(buildingAngle - stopAngle)).toBeLessThan(0.02)
-      expect(buildingRadius - location.size[2] / 2 - stopRadius).toBeLessThan(2.7)
+      expect(buildingRadius - location.size[2] / 2 - stopRadius).toBeLessThan(2.75)
     }
   })
 
-  it('adds two project annexes without creating extra navigation stops', () => {
-    expect(supplementalBuildings).toHaveLength(2)
+  it('matches the six-building reference composition without creating extra navigation stops', () => {
+    expect(supplementalBuildings).toHaveLength(1)
     expect(supplementalBuildings.every(({ id }) => id === 'projects')).toBe(true)
-    expect(buildingLocations).toHaveLength(7)
+    expect(buildingLocations).toHaveLength(6)
+    expect(buildingLocations.some(({ id }) => id === 'lab')).toBe(true)
+  })
+
+  it('locks the approved reference building map around the plaza', () => {
+    const byCallout = new Map(
+      buildingLocations.map((location) => [location.callout?.title, location.position]),
+    )
+
+    expect(byCallout.get('Developer Studio')).toEqual([0, 1.8, -7.5])
+    expect(byCallout.get('Project District 1')).toEqual([-6.7, 1.4, -5.55])
+    expect(byCallout.get('Project District 3')).toEqual([7, 1.34313, -5.55])
+    expect(byCallout.get('Innovation Lab')).toEqual([-7.09369, 1, 4.01707])
+    expect(byCallout.get('Service Garage')).toEqual([7.2489, 0.9, 2.68807])
+    expect(byCallout.get('Contact Station')).toEqual([1.89323, 0.97, 7.55371])
+  })
+
+  it('keeps reference façades facing into the overview', () => {
+    const byCallout = new Map(
+      buildingLocations.map((location) => [location.callout?.title, location.rotationY]),
+    )
+
+    expect(byCallout.get('Developer Studio')).toBeCloseTo(0)
+    expect(byCallout.get('Project District 1')).toBeCloseTo(0.88, 1)
+    expect(byCallout.get('Innovation Lab')).toBeCloseTo(1.03138, 4)
+    expect(byCallout.get('Project District 3')).toBeCloseTo(-0.48, 1)
+    expect(byCallout.get('Service Garage')).toBeCloseTo(-0.73055, 4)
+    expect(byCallout.get('Contact Station')).toBeCloseTo(-0.78825, 4)
+  })
+
+  it('keeps Contact Station seated on its foundation', () => {
+    const contact = getLocation('contact')
+
+    expect(contact.modelScaleY).toBeUndefined()
+    expect(contact.position[1]).toBeCloseTo(0.97)
   })
 
   it('provides a complete hover callout for every visible building', () => {
@@ -62,6 +97,6 @@ describe('city locations', () => {
       callout?.position.length === 3 &&
       (callout?.compactPosition === undefined || callout.compactPosition.length === 3)
     ))).toBe(true)
-    expect(new Set(buildingLocations.map(({ callout }) => callout?.title)).size).toBe(7)
+    expect(new Set(buildingLocations.map(({ callout }) => callout?.title)).size).toBe(6)
   })
 })

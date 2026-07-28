@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "assets:generate": "sh tools/blender/generate-assets.sh",
+    "assets:render-car-preview": "sh tools/blender/render-car-preview.sh",
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",

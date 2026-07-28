@@ -10,7 +10,8 @@ import {
   sampleCarRoute,
   sampleCarTrip,
 } from '../data/carRoute'
-import { getLocation, type LocationId } from '../data/locations'
+import { getLocalizedLocation, type LocationId } from '../data/locations'
+import { uiCopy, useLocale } from '../i18n/locale'
 import { carAssetPath } from '../data/cityAssets'
 import { carRuntime } from '../scene/carRuntime'
 import { useCityStore } from '../store/useCityStore'
@@ -25,6 +26,7 @@ type NavigationCarProps = {
 const localForward = new Vector3()
 
 export function NavigationCar({ qualityMode, reducedMotion }: NavigationCarProps) {
+  const { locale } = useLocale()
   const group = useRef<Group>(null)
   const currentProgress = useRef(getCarStopProgress('plaza'))
   const tripState = useRef<{
@@ -159,7 +161,7 @@ export function NavigationCar({ qualityMode, reducedMotion }: NavigationCarProps
           className="object-tooltip-anchor"
           style={{ pointerEvents: 'none' }}
         >
-          <span className="object-tooltip">Next: {getLocation(nextLocation).shortTitle}</span>
+          <span className="object-tooltip">{uiCopy[locale].carNext(getLocalizedLocation(nextLocation, locale).shortTitle)}</span>
         </Html>
       )}
     </group>

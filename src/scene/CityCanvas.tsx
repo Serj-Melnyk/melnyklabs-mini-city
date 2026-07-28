@@ -18,7 +18,11 @@ export function CityCanvas({ onReady, qualityMode, reducedMotion }: CityCanvasPr
       dpr={lightweight ? 1 : [1, 1.5]}
       frameloop="demand"
       shadows={lightweight ? false : 'basic'}
-      camera={{ position: [8.5, 14.6, 22], fov: 36, near: 0.1, far: 100 }}
+      // The Ref.png city occupies nearly the full 1440×900 overview while its
+      // foreground station still clears the lower tabletop edge. This lens
+      // retains the complete six-building composition without the distant,
+      // under-scaled look of the previous 40° framing.
+      camera={{ position: [7.3, 9, 18.9], fov: 34, near: 0.1, far: 100 }}
       gl={{ antialias: !lightweight, alpha: true, powerPreference: 'high-performance' }}
       style={{ touchAction: 'pan-y' }}
     >

@@ -10,7 +10,8 @@ import {
   guideStops,
   sampleGuideWalk,
 } from '../data/guideRoute'
-import { getLocation, type LocationId } from '../data/locations'
+import { getLocalizedLocation, type LocationId } from '../data/locations'
+import { uiCopy, useLocale } from '../i18n/locale'
 import { useCityStore } from '../store/useCityStore'
 import { cloneModel } from './modelUtils'
 
@@ -28,6 +29,7 @@ type GuideAnimation = {
 const pointTransition = 0.38
 
 export function GuideCharacter({ reducedMotion }: GuideCharacterProps) {
+  const { locale } = useLocale()
   const root = useRef<Group>(null)
   const head = useRef<Object3D | null>(null)
   const leftArm = useRef<Object3D | null>(null)
@@ -39,7 +41,6 @@ export function GuideCharacter({ reducedMotion }: GuideCharacterProps) {
   const [hovered, setHovered] = useState(false)
   const { invalidate } = useThree()
   const activeLocation = useCityStore((state) => state.activeLocation)
-  const navigationSequence = useCityStore((state) => state.navigationSequence)
   const setGuideState = useCityStore((state) => state.setGuideState)
   const nextLocation = getNextCarLocation(activeLocation)
   const { scene: guideSource } = useGLTF(guideAssetPath, dracoDecoderPath)
@@ -99,11 +100,6 @@ export function GuideCharacter({ reducedMotion }: GuideCharacterProps) {
     leftLeg.current = guideModel.getObjectByName('LeftLegPivot') ?? null
     rightLeg.current = guideModel.getObjectByName('RightLegPivot') ?? null
   }, [guideModel])
-
-  useEffect(() => {
-    if (navigationSequence === 0) return
-    startGuidance(activeLocation)
-  }, [activeLocation, navigationSequence, startGuidance])
 
   useEffect(() => {
     document.body.style.cursor = hovered ? 'pointer' : 'default'
@@ -210,7 +206,7 @@ export function GuideCharacter({ reducedMotion }: GuideCharacterProps) {
           className="object-tooltip-anchor"
           style={{ pointerEvents: 'none' }}
         >
-          <span className="object-tooltip">Point to {getLocation(nextLocation).shortTitle}</span>
+          <span className="object-tooltip">{uiCopy[locale].guideNext(getLocalizedLocation(nextLocation, locale).shortTitle)}</span>
         </Html>
       )}
     </group>
