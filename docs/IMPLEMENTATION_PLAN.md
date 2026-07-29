@@ -1164,3 +1164,26 @@ walking space.
 - GitHub Pages remains the deployment backend; the custom domain becomes the
   visitor-facing address once its Cloudflare apex and `www` DNS records point
   to GitHub Pages and the TLS certificate is issued.
+
+### Mobile scene parity and card usability — 2026-07-29
+
+- Kept the mobile quality profile’s reduced shadows, DPR and antialiasing while
+  restoring the authored city content: all trees, lamps, benches, shrubs,
+  playground, swing, dog and guide character now remain visible on phones.
+  Repeated details continue to use instancing, so visual parity does not undo
+  the existing mobile rendering safeguards.
+- Reworked the information-card header into a reliable swipe handle with
+  pointer capture and a shorter deliberate downward threshold. The scrolling
+  card body remains independent, and tapping unused city space still dismisses
+  the card.
+- Added a dedicated short-landscape layout: compact header and hero typography,
+  a right-side card constrained to the available viewport height, and a
+  separately scrollable body. This prevents the oversized hero and fixed card
+  header from consuming the horizontal phone viewport.
+
+### Production HTTPS enforcement — 2026-07-29
+
+- Re-triggered GitHub Pages certificate provisioning for `melnyklabs.com` after
+  validating the existing apex and `www` DNS records.
+- Enabled HTTPS enforcement after both hostnames passed the Pages health check.
+  Plain HTTP now redirects permanently to `https://melnyklabs.com/`.

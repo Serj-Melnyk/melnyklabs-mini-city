@@ -44,9 +44,9 @@ export function CityScene({ onReady, qualityMode, reducedMotion }: CitySceneProp
             location={location}
           />
         ))}
-        <CityDetails qualityMode={qualityMode} />
+        <CityDetails />
         <NavigationCar qualityMode={qualityMode} reducedMotion={reducedMotion} />
-        {qualityMode === 'full' && <GuideCharacter reducedMotion={reducedMotion} />}
+        <GuideCharacter reducedMotion={reducedMotion} />
       </group>
     </>
   )
