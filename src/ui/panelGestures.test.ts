@@ -25,4 +25,19 @@ describe('panel dismissal swipe', () => {
       endY: 420,
     })).toBe(false)
   })
+
+  it('recognizes a compact phone swipe without reacting to a tap', () => {
+    expect(isPanelDismissSwipe({
+      startX: 180,
+      startY: 120,
+      endX: 192,
+      endY: 181,
+    })).toBe(true)
+    expect(isPanelDismissSwipe({
+      startX: 180,
+      startY: 120,
+      endX: 183,
+      endY: 144,
+    })).toBe(false)
+  })
 })

@@ -6,17 +6,14 @@ import {
   shrubPositions,
   treePoses,
 } from '../data/cityProps'
-import type { QualityMode } from '../data/quality'
 
-export function CityDetails({ qualityMode }: { qualityMode: QualityMode }) {
-  const visibleTrees = qualityMode === 'light' ? treePoses.slice(0, 4) : treePoses
-
+export function CityDetails() {
   return (
     <group>
-      <Instances limit={visibleTrees.length}>
+      <Instances limit={treePoses.length}>
         <cylinderGeometry args={[0.085, 0.12, 0.96, 8]} />
         <meshStandardMaterial color="#735041" roughness={1} />
-        {visibleTrees.map(({ position }) => (
+        {treePoses.map(({ position }) => (
           <Instance
             key={`trunk-${position.join('-')}`}
             position={[position[0], position[1] + 0.48, position[2]]}
@@ -24,10 +21,10 @@ export function CityDetails({ qualityMode }: { qualityMode: QualityMode }) {
         ))}
       </Instances>
 
-      <Instances limit={visibleTrees.length}>
+      <Instances limit={treePoses.length}>
         <dodecahedronGeometry args={[0.6, 0]} />
         <meshStandardMaterial color="#788954" roughness={0.96} />
-        {visibleTrees.map(({ position, rotation }, index) => (
+        {treePoses.map(({ position, rotation }, index) => (
           <Instance
             key={`crown-${position.join('-')}`}
             position={[position[0], position[1] + 1.16, position[2]]}
@@ -37,7 +34,7 @@ export function CityDetails({ qualityMode }: { qualityMode: QualityMode }) {
         ))}
       </Instances>
 
-      {qualityMode === 'full' && <Instances limit={lampPositions.length}>
+      <Instances limit={lampPositions.length}>
         <cylinderGeometry args={[0.11, 0.13, 0.05, 8]} />
         <meshStandardMaterial color="#2a3048" roughness={0.86} />
         {lampPositions.map((position) => (
@@ -46,9 +43,9 @@ export function CityDetails({ qualityMode }: { qualityMode: QualityMode }) {
             position={[position[0], 0.025, position[2]]}
           />
         ))}
-      </Instances>}
+      </Instances>
 
-      {qualityMode === 'full' && <Instances limit={lampPositions.length}>
+      <Instances limit={lampPositions.length}>
         <cylinderGeometry args={[0.035, 0.055, 1.18, 8]} />
         <meshStandardMaterial color="#243454" roughness={0.76} />
         {lampPositions.map((position) => (
@@ -57,9 +54,9 @@ export function CityDetails({ qualityMode }: { qualityMode: QualityMode }) {
             position={[position[0], 0.59, position[2]]}
           />
         ))}
-      </Instances>}
+      </Instances>
 
-      {qualityMode === 'full' && <Instances limit={lampPositions.length}>
+      <Instances limit={lampPositions.length}>
         <sphereGeometry args={[0.105, 10, 8]} />
         <meshStandardMaterial
           color="#ffda99"
@@ -73,9 +70,9 @@ export function CityDetails({ qualityMode }: { qualityMode: QualityMode }) {
             position={[position[0], 1.22, position[2]]}
           />
         ))}
-      </Instances>}
+      </Instances>
 
-      {qualityMode === 'full' && <Instances limit={benchPoses.length}>
+      <Instances limit={benchPoses.length}>
         <boxGeometry args={[1.0, 0.12, 0.38]} />
         <meshStandardMaterial color="#8b5c42" roughness={0.9} />
         {benchPoses.map(({ position, rotation }) => (
@@ -85,9 +82,9 @@ export function CityDetails({ qualityMode }: { qualityMode: QualityMode }) {
             rotation={[0, rotation, 0]}
           />
         ))}
-      </Instances>}
+      </Instances>
 
-      {qualityMode === 'full' && <Instances limit={benchPoses.length}>
+      <Instances limit={benchPoses.length}>
         <boxGeometry args={[1.0, 0.42, 0.1]} />
         <meshStandardMaterial color="#735041" roughness={0.92} />
         {benchPoses.map(({ position, rotation }) => (
@@ -101,9 +98,9 @@ export function CityDetails({ qualityMode }: { qualityMode: QualityMode }) {
             rotation={[0, rotation, 0]}
           />
         ))}
-      </Instances>}
+      </Instances>
 
-      {qualityMode === 'full' && <Instances limit={benchPoses.length * 2}>
+      <Instances limit={benchPoses.length * 2}>
         <boxGeometry args={[0.08, 0.32, 0.24]} />
         <meshStandardMaterial color="#2b3042" roughness={0.9} />
         {benchPoses.flatMap(({ position, rotation }) => {
@@ -122,9 +119,9 @@ export function CityDetails({ qualityMode }: { qualityMode: QualityMode }) {
             />
           ))
         })}
-      </Instances>}
+      </Instances>
 
-      {qualityMode === 'full' && <Instances limit={shrubPositions.length}>
+      <Instances limit={shrubPositions.length}>
         <dodecahedronGeometry args={[0.2, 0]} />
         <meshStandardMaterial color="#536540" roughness={0.98} />
         {shrubPositions.map((position, index) => (
@@ -135,11 +132,11 @@ export function CityDetails({ qualityMode }: { qualityMode: QualityMode }) {
             scale={0.8 + (index % 3) * 0.12}
           />
         ))}
-      </Instances>}
+      </Instances>
 
-      {qualityMode === 'full' && <Playground />}
-      {qualityMode === 'full' && <SwingSet />}
-      {qualityMode === 'full' && <SmallDog />}
+      <Playground />
+      <SwingSet />
+      <SmallDog />
     </group>
   )
 }

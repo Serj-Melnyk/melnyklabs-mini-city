@@ -5,8 +5,8 @@ export type PanelSwipe = {
   endY: number
 }
 
-const DISMISS_DISTANCE = 72
-const HORIZONTAL_TOLERANCE = 48
+const DISMISS_DISTANCE = 56
+const HORIZONTAL_TOLERANCE = 56
 
 export function isPanelDismissSwipe({ startX, startY, endX, endY }: PanelSwipe) {
   const verticalDistance = endY - startY

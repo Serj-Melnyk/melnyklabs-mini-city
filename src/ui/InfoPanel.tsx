@@ -47,16 +47,17 @@ export function InfoPanel() {
   }, [closePanel, isPanelOpen])
 
   const beginDismissSwipe = (event: PointerEvent<HTMLElement>) => {
-    if (event.pointerType !== 'touch' || event.button !== 0) return
+    if (event.button !== 0) return
 
     const target = event.target as HTMLElement
-    if (target.closest('button, a, input, select, textarea, .panel-scroll')) return
+    if (target.closest('button, a, input, select, textarea')) return
 
     swipeStart.current = {
       pointerId: event.pointerId,
       x: event.clientX,
       y: event.clientY,
     }
+    event.currentTarget.setPointerCapture(event.pointerId)
   }
 
   const endDismissSwipe = (event: PointerEvent<HTMLElement>) => {
@@ -93,9 +94,6 @@ export function InfoPanel() {
         aria-describedby="panel-introduction"
         inert={!isPanelOpen}
         role="dialog"
-        onPointerDown={beginDismissSwipe}
-        onPointerUp={endDismissSwipe}
-        onPointerCancel={() => { swipeStart.current = null }}
       >
       <button className="panel-close" type="button" aria-label={copy.closePanel} onClick={closePanel}>
         <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
@@ -103,7 +101,12 @@ export function InfoPanel() {
         </svg>
       </button>
 
-      <div className="panel-header">
+      <div
+        className="panel-header"
+        onPointerDown={beginDismissSwipe}
+        onPointerUp={endDismissSwipe}
+        onPointerCancel={() => { swipeStart.current = null }}
+      >
         <p className="panel-index">{String(locationsIndex(activeLocation)).padStart(2, '0')} / 05</p>
         <p className="panel-kicker">{content.eyebrow}</p>
         <h2 id="panel-title" ref={headingRef} tabIndex={-1}>{location.title}</h2>
